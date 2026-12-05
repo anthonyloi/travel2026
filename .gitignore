@@ -1,0 +1,10 @@
+# Exclude original/backup files, large PDFs, and local data/temp files from public GitHub Pages repo
+*.pdf
+*_original.html
+_print_export_tmp.html
+*.json
+*.ps1
+*.py
+*.log
+.DS_Store
+Thumbs.db
