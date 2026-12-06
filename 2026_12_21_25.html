@@ -936,6 +936,17 @@ html { scroll-behavior: smooth; }
   border-color: var(--accent-2);
   color: #FFFFFF;
 }
+.day-tab-jump {
+  text-decoration: none;
+  color: var(--accent-2-text);
+  border-color: #B7D1C8;
+  background: #F2F8F6;
+}
+.day-tab-jump:hover {
+  background: #E2F0EC;
+  border-color: var(--accent-2);
+  color: var(--accent-2-text);
+}
 
 
 
@@ -1417,11 +1428,11 @@ html { scroll-behavior: smooth; }
     <button type="button" class="day-tab" data-filter="d3" onclick="filterDay('d3')">12/23(三)</button>
     <button type="button" class="day-tab" data-filter="d4" onclick="filterDay('d4')">12/24(四)</button>
     <button type="button" class="day-tab" data-filter="d5" onclick="filterDay('d5')">12/25(五)</button>
+    <a class="day-tab day-tab-jump" href="#sec-appendix" onclick="filterDay('all', true)">食店附錄</a>
+    <a class="day-tab day-tab-jump" href="#sec-taxi" onclick="filterDay('all', true)">的士卡</a>
   </div>
   <div class="top-nav-right">
     <a class="nav-jump" href="#sec-checklist" onclick="filterDay('all', true)">訂位清單</a>
-    <a class="nav-jump" href="#sec-appendix" onclick="filterDay('all', true)">食店附錄</a>
-    <a class="nav-jump" href="#sec-taxi" onclick="filterDay('all', true)">的士卡</a>
     <span class="top-nav-pill" id="nav-pick-count">★ 已標記 0 間心水</span>
   </div>
 </nav>
