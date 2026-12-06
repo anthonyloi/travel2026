@@ -718,16 +718,18 @@ html { scroll-behavior: smooth; }
     justify-content: center;
   }
   #lightbox.lb-taxi-rotate .lb-stage {
-    height: 82vh;
+    height: 76vh;
     display: flex;
     align-items: center;
     justify-content: center;
   }
   #lightbox.lb-taxi-rotate .lb-img {
-    width: 78vh;
+    position: relative;
+    z-index: 1;
+    width: 72vh;
     height: auto;
-    max-width: 78vh;
-    max-height: 92vw;
+    max-width: 72vh;
+    max-height: 90vw;
     transform: rotate(90deg);
     transform-origin: center center;
   }
@@ -765,14 +767,16 @@ html { scroll-behavior: smooth; }
 
 .lb-close {
   position: fixed;
-  top: 18px;
-  right: 22px;
-  width: 42px;
-  height: 42px;
-  border: 1px solid rgba(255,255,255,0.28);
-  background: rgba(20, 22, 25, 0.72);
+  z-index: 10020;
+  top: 14px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(20, 22, 25, 0.85);
   color: #FFFFFF;
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1;
   cursor: pointer;
 }
@@ -780,6 +784,7 @@ html { scroll-behavior: smooth; }
 
 .lb-nav {
   position: absolute;
+  z-index: 10010;
   top: 50%;
   transform: translateY(-50%);
   width: 46px;
