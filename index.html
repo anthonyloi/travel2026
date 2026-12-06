@@ -715,10 +715,11 @@ html { scroll-behavior: smooth; }
     height: 100vh;
     max-width: 100vw;
     max-height: 100vh;
+    padding-top: 54px;
     justify-content: center;
   }
   #lightbox.lb-taxi-rotate .lb-stage {
-    height: 76vh;
+    height: 70vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -726,12 +727,13 @@ html { scroll-behavior: smooth; }
   #lightbox.lb-taxi-rotate .lb-img {
     position: relative;
     z-index: 1;
-    width: 72vh;
+    width: 64vh;
     height: auto;
-    max-width: 72vh;
-    max-height: 90vw;
+    max-width: 64vh;
+    max-height: 88vw;
     transform: rotate(90deg);
     transform-origin: center center;
+    pointer-events: none;
   }
 }
 
@@ -767,7 +769,8 @@ html { scroll-behavior: smooth; }
 
 .lb-close {
   position: fixed;
-  z-index: 10020;
+  z-index: 99999;
+  transform: translate3d(0, 0, 100px);
   top: 14px;
   right: 16px;
   width: 44px;
@@ -1423,24 +1426,6 @@ html { scroll-behavior: smooth; }
 <div class="grid">
 <header class="col-all">
 <h1>福岡冬日聖誕五天四夜家庭旅遊</h1>
-<div class="strip">
-<div class="strip-item">
-<div class="strip-num">5 天 4 夜</div>
-<div class="strip-label">12/21 1:00 PM 抵達 · 12/25 2:00 PM 返澳</div>
-</div>
-<div class="strip-item">
-<div class="strip-num">6 人家庭</div>
-<div class="strip-label">含兩位未滿 20 歲成員及長者（3間雙床房）</div>
-</div>
-<div class="strip-item">
-<div class="strip-num">步行 2 分鐘</div>
-<div class="strip-label"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Monte+Hermana+Fukuoka" rel="noopener noreferrer" target="_blank">福岡蒙特埃馬納酒店</a> · 緊鄰七隈線渡辺通駅</div>
-</div>
-<div class="strip-item">
-<div class="strip-num">每餐 5 選 1</div>
-<div class="strip-label">每間附 4 張 Google 評論實拍（環境＋餐點）可點擊放大</div>
-</div>
-</div>
 <figure class="hero-wrap">
 <img alt="JR博多車站前光之街博多聖誕燈飾與歐風聖誕市集" src="images/spots/img_01.jpg" data-lb-group="spot" class="zoomable"/>
 <figcaption>JR 博多口西廣場「光の街・博多」15 週年藍金光幕與歐風木屋聖誕市集（5:00 PM – 11:00 PM 點燈）。</figcaption>
@@ -4048,8 +4033,7 @@ html { scroll-behavior: smooth; }
 </section>
 </div>
 <!-- Fullscreen Photo Lightbox -->
-<div class="lb-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="相片放大檢視" onclick="if(event.target===this) closeLightbox()">
-  <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="關閉">×</button>
+<div class="lb-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="相片放大檢視" onclick="if(event.target===this || event.target.classList.contains('lb-stage') || event.target.classList.contains('lb-dialog')) closeLightbox()">
   <div class="lb-dialog">
     <div class="lb-stage">
       <button type="button" class="lb-nav lb-prev" id="lb-prev" onclick="stepLightbox(-1)" aria-label="上一張">‹</button>
@@ -4065,6 +4049,7 @@ html { scroll-behavior: smooth; }
       <div id="lb-counter" class="lb-counter"></div>
     </div>
   </div>
+  <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="關閉">×</button>
 </div>
 
 <script>
