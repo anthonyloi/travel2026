@@ -947,6 +947,11 @@ html { scroll-behavior: smooth; }
   border-color: var(--accent-2);
   color: var(--accent-2-text);
 }
+.day-tab-jump.is-scroll-day {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: #FFFFFF;
+}
 
 
 
@@ -1428,8 +1433,8 @@ html { scroll-behavior: smooth; }
     <button type="button" class="day-tab" data-filter="d3" onclick="filterDay('d3')">12/23(三)</button>
     <button type="button" class="day-tab" data-filter="d4" onclick="filterDay('d4')">12/24(四)</button>
     <button type="button" class="day-tab" data-filter="d5" onclick="filterDay('d5')">12/25(五)</button>
-    <a class="day-tab day-tab-jump" href="#sec-appendix" onclick="filterDay('all', true)">食店附錄</a>
-    <a class="day-tab day-tab-jump" href="#sec-taxi" onclick="filterDay('all', true)">的士卡</a>
+    <a class="day-tab day-tab-jump" data-filter="appendix" href="#sec-appendix" onclick="filterDay('all', true)">食店附錄</a>
+    <a class="day-tab day-tab-jump" data-filter="taxi" href="#sec-taxi" onclick="filterDay('all', true)">的士卡</a>
   </div>
   <div class="top-nav-right">
     <a class="nav-jump" href="#sec-checklist" onclick="filterDay('all', true)">訂位清單</a>
@@ -4287,6 +4292,15 @@ html { scroll-behavior: smooth; }
         activeDay = sec.getAttribute('data-day');
       }
     });
+
+    var appSec = document.getElementById('sec-appendix');
+    if (appSec && appSec.getBoundingClientRect().top <= probeY) {
+      activeDay = 'appendix';
+    }
+    var taxiSec = document.getElementById('sec-taxi');
+    if (taxiSec && (taxiSec.getBoundingClientRect().top <= probeY || (window.innerHeight + window.pageYOffset) >= document.documentElement.scrollHeight - 40)) {
+      activeDay = 'taxi';
+    }
 
     if (activeDay) {
       var targetBtn = document.querySelector('.day-tab[data-filter="' + activeDay + '"]');
